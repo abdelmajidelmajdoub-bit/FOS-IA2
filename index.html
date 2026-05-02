@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FOS-IA – Formation Téléconseiller Bilingue en Ligne</title>
+<meta name="description" content="FOS-IA : Plateforme de formation pour téléconseiller bilingue. 5 modules pédagogiques, exercices interactifs, correction automatique et feedback pseudo-IA.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6C5CE7;--primary-dark:#5A4BD1;--secondary:#00B894;--accent:#FD79A8;--dark:#2D3436;--light:#F8F9FA;--gray:#636E72;--white:#FFFFFF;--shadow:0 4px 20px rgba(108,92,231,0.12);--radius:12px}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:#ffffff;line-height:1.7;overflow-x:hidden;min-height:100vh}
+a{text-decoration:none;color:inherit;transition:all .3s}
+
+/* HEADER */
+.header{position:fixed;top:0;width:100%;background:#ffffff;z-index:1000;border-bottom:1px solid #e0e0e0;padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.header-logo{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.02em}
+.header-nav{display:flex;gap:2rem;align-items:center}
+.header-nav a{font-weight:500;font-size:.9rem;color:#666;position:relative}
+.header-nav a:hover{color:var(--primary)}
+.header-nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width .3s}
+.header-nav a:hover::after{width:100%}
+.header-search{position:relative}
+.header-search input{width:300px;padding:.8rem 1rem;border:1px solid #ddd;border-radius:25px;font-size:.9rem;outline:none}
+.header-search input:focus{border-color:var(--primary)}
+.header-search-btn{position:absolute;right:5px;top:5px;background:var(--primary);color:#fff;border:none;border-radius:20px;padding:.5rem 1rem;cursor:pointer;font-size:.8rem}
+.header-search-btn:hover{background:var(--primary-dark)}
+.header-menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;padding:.5rem}
+.header-menu-btn:hover{color:var(--primary)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,rgba(108,92,231,0.8) 0%,rgba(138,92,246,0.8) 100%),url('hero-image.jpg');background-size:cover;background-position:center;color:#fff;padding:6rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>') repeat;background-size:100px 100px;opacity:0.3}
+.hero-content{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:3.5rem;font-weight:800;margin-bottom:1rem;letter-spacing:-.03em}
+.hero p{font-size:1.2rem;opacity:.95;margin-bottom:3rem;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.6}
+.hero-search{position:relative;max-width:600px;margin:0 auto}
+.hero-search input{width:100%;padding:1.2rem 2rem;border:none;border-radius:50px;font-size:1.1rem;outline:none;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+.hero-search input::placeholder{color:#999}
+.hero-search-btn{position:absolute;right:10px;top:10px;background:var(--primary);color:#fff;border:none;border-radius:40px;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s}
+.hero-search-btn:hover{background:var(--primary-dark);transform:scale(1.05)}
+.hero-guide{margin-top:2rem}
+.hero-guide a{color:#fff;text-decoration:underline;font-weight:500}
+.hero-guide a:hover{opacity:0.8}
+.hero-image-wrapper{margin-top:2.5rem;display:flex;justify-content:center;position:relative;z-index:1}
+.hero-image-wrapper img{width:100%;max-width:900px;border-radius:28px;box-shadow:0 25px 60px rgba(0,0,0,0.25);object-fit:cover;display:block;border:1px solid rgba(255,255,255,0.18)}
+
+/* SHARE BAR */
+.share-bar{display:flex;align-items:center;gap:1rem;padding:1rem 2rem;max-width:900px;margin:-1.5rem auto 0;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;z-index:2}
+.share-bar span{font-size:.85rem;font-weight:600;color:var(--gray)}
+.share-bar a{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.85rem;transition:transform .2s}
+.share-bar a:hover{transform:scale(1.15)}
+.s-fb{background:#1877F2}.s-tw{background:#1DA1F2}.s-li{background:#0A66C2}.s-wa{background:#25D366}.s-tg{background:#0088CC}
+
+/* CONTENT ARTICLE */
+.article-wrap{max-width:900px;margin:3rem auto;padding:0 2rem}
+.article-wrap h2{font-size:1.7rem;font-weight:800;margin:2.5rem 0 1rem;color:var(--primary);position:relative;padding-left:1rem;border-left:4px solid var(--primary)}
+.article-wrap h3{font-size:1.3rem;font-weight:700;margin:2rem 0 .8rem;color:var(--dark)}
+.article-wrap p{color:var(--gray);margin-bottom:1.2rem;font-size:1rem}
+.article-wrap ul{list-style:none;margin-bottom:1.5rem}
+.article-wrap ul li{padding:.5rem 0 .5rem 1.8rem;position:relative;color:var(--gray)}
+.article-wrap ul li::before{content:'✓';position:absolute;left:0;color:var(--secondary);font-weight:700}
+
+/* FEATURES GRID */
+.features{padding:4rem 2rem;background:var(--white)}
+.features-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.features-sub{text-align:center;color:var(--gray);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.feature-card{background:linear-gradient(180deg,#ffffff 0%,#f8f9ff 100%);border:1px solid rgba(108,92,231,0.1);border-radius:var(--radius);padding:2rem;transition:all .3s ease;position:relative;overflow:hidden}
+.feature-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(108,92,231,0.12);border-color:var(--primary)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform .3s ease;transform-origin:left}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-card h4{transition:color .3s ease}
+.feature-card:hover h4{color:var(--primary)}
+.feature-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--white);margin-bottom:1rem}
+.fi-1{background:linear-gradient(135deg,#6C5CE7,#a29bfe)}
+.fi-2{background:linear-gradient(135deg,#00B894,#55efc4)}
+.fi-3{background:linear-gradient(135deg,#FD79A8,#fab1a0)}
+.fi-4{background:linear-gradient(135deg,#FDCB6E,#f39c12)}
+.fi-5{background:linear-gradient(135deg,#0984e3,#74b9ff)}
+.fi-6{background:linear-gradient(135deg,#e17055,#d63031)}
+.feature-card h4{font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--gray);line-height:1.6}
+
+/* MODULES */
+.modules{padding:4rem 2rem;background:linear-gradient(180deg,#eef1ff,#fff)}
+.modules-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:.8rem}
+.modules-subtitle{text-align:center;color:var(--gray);font-size:1rem;margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.8rem;max-width:1100px;margin:0 auto}
+.module-card{text-align:left;padding:2rem 1.5rem;border-radius:var(--radius);background:linear-gradient(180deg,#ffffff 0%,#f8f9ff 100%);box-shadow:0 16px 35px rgba(108,92,231,0.08);transition:all .3s;cursor:pointer;border:1px solid rgba(108,92,231,0.12)}
+.module-card:hover{border-color:var(--primary);transform:translateY(-5px);box-shadow:0 24px 50px rgba(108,92,231,0.16)}
+.module-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;margin:0 auto 1rem;box-shadow:0 10px 30px rgba(108,92,231,0.1)}
+.module-card h4{font-size:1.08rem;font-weight:800;margin-bottom:.5rem}
+.module-card p{font-size:.92rem;color:var(--gray);margin-bottom:.85rem;line-height:1.65}
+.module-card ul{list-style:none;margin:0;padding:0;text-align:left}
+.module-card ul li{padding:.75rem 0 .75rem 1.6rem;position:relative;color:var(--dark);font-size:.9rem;line-height:1.7}
+.module-card ul li::before{content:'»';position:absolute;left:0;color:var(--primary);font-weight:700;transform:translateX(-2px)}
+
+.module-modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:2000}
+.module-modal.active{opacity:1;pointer-events:auto}
+.module-modal-content{background:var(--white);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.18);max-width:720px;width:90%;max-height:90vh;overflow:auto;padding:2.5rem;position:relative;border:1px solid rgba(108,92,231,0.14)}
+.module-modal-close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border:none;border-radius:50%;background:rgba(45,52,54,0.08);color:var(--dark);font-size:1.5rem;cursor:pointer;transition:background .2s}
+.module-modal-close:hover{background:rgba(45,52,54,0.16)}
+.module-modal-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.module-modal-header .module-num{width:54px;height:54px;font-size:1rem;box-shadow:0 12px 35px rgba(108,92,231,0.12)}
+.module-modal-header h3{font-size:1.45rem;margin:0}
+.module-modal-header p{margin:0;color:var(--gray);font-size:.95rem;line-height:1.75}
+.module-modal-list{list-style:none;padding:0;margin-top:1rem}
+.module-modal-list li{padding:.85rem 0;border-bottom:1px solid rgba(0,0,0,0.08);color:var(--gray);font-size:.95rem}
+.module-modal-list li:last-child{border-bottom:none}
+.module-modal-list li::before{content:'✓';margin-right:.8rem;color:var(--secondary);font-weight:700}
+
+/* QUIZ & FORMS */
+.progress-bar{width:100%;height:6px;background:rgba(0,0,0,0.1);border-radius:3px;margin-bottom:1rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .3s ease}
+.quiz-container{margin-top:1.5rem;padding-top:1.5rem;border-top:2px solid rgba(0,0,0,0.08)}
+.quiz-question{margin-bottom:1.5rem;padding:1rem;background:rgba(108,92,231,0.05);border-radius:12px;border-left:4px solid var(--primary)}
+.quiz-question p{margin-bottom:.75rem;font-weight:600;color:var(--dark)}
+.quiz-options{display:flex;flex-direction:column;gap:.6rem}
+.quiz-option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:var(--white);border:1px solid rgba(108,92,231,0.15);border-radius:10px;cursor:pointer;transition:all .25s ease}
+.quiz-option:hover{border-color:var(--primary);background:rgba(108,92,231,0.02);transform:translateX(4px)}
+.quiz-option input[type="radio"]{cursor:pointer}
+.quiz-option.selected{background:rgba(108,92,231,0.1);border-color:var(--primary)}
+.quiz-option.correct{background:rgba(0,184,148,0.1);border-color:var(--secondary)}
+.quiz-option.incorrect{background:rgba(253,121,168,0.1);border-color:var(--accent)}
+.btn-submit{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);padding:.75rem 2rem;border:none;border-radius:50px;font-weight:700;cursor:pointer;transition:all .3s ease;margin-top:1rem}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,92,231,0.3)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.quiz-feedback{margin-top:1rem;padding:1rem;border-radius:10px;border-left:4px solid;font-weight:600}
+.quiz-feedback.correct{border-color:var(--secondary);background:rgba(0,184,148,0.1);color:var(--secondary)}
+.quiz-feedback.incorrect{border-color:var(--accent);background:rgba(253,121,168,0.1);color:var(--accent)}
+
+/* CTA */
+.cta-section{padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,var(--primary),#a29bfe);color:var(--white);position:relative}
+.cta-section h2{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.cta-section p{opacity:.9;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn{display:inline-block;background:var(--white);color:var(--primary);padding:1rem 2.5rem;border-radius:50px;font-weight:700;font-size:1.05rem;box-shadow:0 8px 25px rgba(0,0,0,0.15);transition:all .3s}
+.cta-btn:hover{transform:translateY(-3px) scale(1.03)}
+
+/* AI TOOLS */
+.ai-tools{padding:4rem 2rem;background:linear-gradient(180deg,#f8f9ff,#fff)}
+.ai-tools-title{text-align:center;font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#333}
+.ai-tools-subtitle{text-align:center;color:#666;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;font-size:1.1rem}
+.ai-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
+.ai-tool-card{background:#fff;border-radius:16px;padding:2.5rem;text-align:center;box-shadow:0 8px 30px rgba(108,92,231,0.1);transition:all .3s ease;border:1px solid rgba(108,92,231,0.08)}
+.ai-tool-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(108,92,231,0.15);border-color:var(--primary)}
+.ai-tool-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;color:#fff}
+.ai-tool-title{font-size:1.4rem;font-weight:700;margin-bottom:1rem;color:#333}
+.ai-tool-desc{color:#666;font-size:.95rem;line-height:1.6;margin-bottom:1.5rem}
+.ai-tool-features{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.ai-feature{background:rgba(108,92,231,0.1);color:var(--primary);padding:.4rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.ai-tool-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:50px;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s}
+.ai-tool-btn:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(108,92,231,0.3)}
+
+/* FOOTER */
+.footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:3rem 2rem 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:1100px;margin:0 auto 2rem}
+.footer-col h5{color:var(--white);font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.footer-col a{display:block;font-size:.85rem;padding:.3rem 0;transition:color .2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-col p{font-size:.85rem;line-height:1.7}
+.footer-social{display:flex;gap:.8rem;margin-top:1rem}
+.footer-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:var(--white);transition:all .2s}
+.footer-social a:hover{background:var(--primary);transform:scale(1.1)}
+.footer-bottom{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);font-size:.8rem}
+
+/* TABLET */
+@media(max-width:1024px){
+.hero h1{font-size:2.2rem}
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.modules-grid{grid-template-columns:repeat(3,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* MOBILE */
+@media(max-width:768px){
+.header{padding:0 1rem}
+.header-logo{font-size:1.4rem}
+.header-nav{display:none;position:fixed;top:70px;left:0;right:0;background:#fff;padding:2rem;border-top:1px solid #e0e0e0;z-index:1000}
+.header-nav.active{display:block}
+.header-nav a{display:block;padding:1rem 0;border-bottom:1px solid #f0f0f0}
+.header-search{display:none}
+.header-menu-btn{display:block}
+.hero{padding:4rem 1.5rem}
+.hero h1{font-size:2.5rem}
+.hero p{font-size:1rem}
+.hero-search{max-width:100%}
+.paths-carousel{scroll-snap-type:x mandatory}
+.path-card{flex:0 0 280px}
+.categories-grid{grid-template-columns:1fr}
+.feature-cards-grid{grid-template-columns:1fr}
+.features-grid,.modules-grid,.related-grid{grid-template-columns:1fr;gap:1.2rem}
+.features-title,.modules-title,.related-title{font-size:1.4rem;margin-bottom:2rem}
+.feature-card{padding:1.5rem}
+.module-card{padding:1.5rem;text-align:center}
+.module-num{margin:0 auto 1rem}
+.cta-section{padding:2.5rem 1.5rem}
+.cta-section h2{font-size:1.4rem}
+.cta-section p{font-size:.95rem}
+.cta-btn{padding:.8rem 1.8rem}
+.article-wrap{padding:0 1rem;margin:1.5rem auto}
+.article-wrap h2{font-size:1.25rem;padding-left:.8rem}
+.article-wrap h3{font-size:1.1rem}
+.footer-grid{grid-template-columns:1fr;gap:1.5rem}
+.footer-col h5{font-size:.9rem}
+.footer-col a,.footer-col p{font-size:.8rem}
+.module-modal-content{width:95%;padding:1.5rem;border-radius:20px}
+.module-modal-header{flex-direction:column;text-align:center}
+.module-modal-header .module-num{margin:0 auto 1rem}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(0.34,1.56,0.64,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+.typing{overflow:hidden;border-right:3px solid var(--primary);white-space:nowrap;margin:0 auto;animation:typing 3.5s steps(40,end),blink .75s step-end infinite}
+@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes bounceIn{0%{opacity:0;transform:scale(0.3)}50%{opacity:1;transform:scale(1.05)}70%{transform:scale(0.9)}100%{opacity:1;transform:scale(1)}}
+.bounce-in{animation:bounceIn 0.6s ease-out}
+@keyframes counter{from{content:'0'}to{content:'5'}}
+.counter::after{content:'0';animation:counter 2s ease-out forwards}
+@keyframes progress{from{width:0%}to{width:85%}}
+.progress-anim{animation:progress 2s ease-out forwards}
+@keyframes particle{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+.particle{animation:particle 15s linear infinite}
+
+/* POPULAR PATHS */
+.popular-paths{padding:4rem 2rem;background:#f8f9fa}
+.popular-paths h2{text-align:center;font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#333}
+.popular-paths p{text-align:center;color:#666;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;font-size:1.1rem}
+.paths-carousel{display:flex;gap:2rem;overflow-x:auto;padding:1rem 0;scroll-snap-type:x mandatory}
+.path-card{flex:0 0 320px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);transition:all .3s ease;scroll-snap-align:start}
+.path-card:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.path-image{height:180px;background-size:cover;background-position:center;position:relative}
+.path-image::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4),transparent)}
+.path-badge{position:absolute;top:10px;left:10px;background:#ff6b6b;color:#fff;padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.path-content{padding:1.5rem}
+.path-title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:#333;line-height:1.4}
+.path-type{color:#666;font-size:.9rem}
+
+/* CATEGORIES */
+.categories{padding:4rem 2rem;background:#fff}
+.categories h2{text-align:center;font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#333}
+.categories p{text-align:center;color:#666;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;font-size:1.1rem}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.category-card{background:#f8f9fa;border-radius:12px;padding:2rem;text-align:center;transition:all .3s ease;border:1px solid #e0e0e0}
+.category-card:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,0,0,0.1);border-color:var(--primary)}
+.category-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem;color:#fff}
+.category-title{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;color:#333}
+.category-desc{color:#666;font-size:.95rem;line-height:1.5}
+
+/* FEATURE CARDS */
+.feature-cards{padding:4rem 2rem;background:#f8f9fa}
+.feature-cards h2{text-align:center;font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#333}
+.feature-cards p{text-align:center;color:#666;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;font-size:1.1rem}
+.feature-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.feature-card{background:#fff;border-radius:12px;padding:2rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all .3s ease;border:1px solid #e0e0e0}
+.feature-card:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+.feature-card-icon{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;color:#fff}
+.feature-card-title{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;color:#333}
+.feature-card-desc{color:#666;font-size:.95rem;line-height:1.5}
+
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:rgba(108,92,231,0.2);z-index:1001}
+.scroll-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .1s ease}
+
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:4px;height:4px;background:var(--primary);border-radius:50%;opacity:0}</style>
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress"><div class="scroll-progress-fill"></div></div>
+
+<!-- PARTICLES BACKGROUND -->
+<div class="particles" id="particles"></div>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-logo">FOS-IA</div>
+<nav class="header-nav">
+<a href="#categories">Thématiques</a>
+<a href="#modules">Modules</a>
+<a href="#ai-tools">IA Tools</a>
+<a href="#features">Fonctionnalités</a>
+<a href="#article">À propos</a>
+</nav>
+<div class="header-search">
+<input type="text" placeholder="Que souhaitez-vous apprendre ?" id="searchInput">
+<button class="header-search-btn" id="searchBtn">OK</button>
+</div>
+<div class="header-menu-btn" id="menuBtn">☰</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Développez gratuitement vos compétences en ligne</h1>
+<p>Formation spécialisée pour téléconseillers bilingues avec exercices interactifs, correction automatique et feedback pseudo-IA.</p>
+<div class="hero-search">
+<input type="text" placeholder="Que souhaitez vous apprendre ?" id="heroSearchInput">
+<button class="hero-search-btn" id="heroSearchBtn">OK</button>
+</div>
+<div class="hero-guide">
+<span>Ou laissez nous <a href="#categories">vous guider</a></span>
+</div>
+<div class="hero-image-wrapper">
+<img src="hero-image.jpg" alt="Téléconseillers bilingues" onerror="this.style.display='none'">
+</div>
+</div>
+</section>
+
+<!-- SHARE BAR -->
+<div class="share-bar">
+<span>Partager :</span>
+<a href="#" class="s-fb"><i class="fab fa-facebook-f"></i></a>
+<a href="#" class="s-tw"><i class="fab fa-twitter"></i></a>
+<a href="#" class="s-li"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="s-wa"><i class="fab fa-whatsapp"></i></a>
+<a href="#" class="s-tg"><i class="fab fa-telegram-plane"></i></a>
+</div>
+
+<!-- POPULAR PATHS -->
+<section class="popular-paths">
+<h2 class="popular-paths-title fade-up">Parcours populaires</h2>
+<p class="popular-paths-subtitle fade-up">Découvrez nos parcours certifiants les plus demandés par les téléconseillers bilingues</p>
+<div class="paths-carousel">
+<div class="path-card">
+<div class="path-image" style="background:linear-gradient(135deg,#6C5CE7,#a29bfe)"></div>
+<div class="path-badge">Parcours certifiant</div>
+<div class="path-content">
+<h3 class="path-title">Formation Complète Téléconseiller Bilingue</h3>
+<p class="path-type">5 modules • 120h • Certification</p>
+</div>
+</div>
+<div class="path-card">
+<div class="path-image" style="background:linear-gradient(135deg,#00B894,#55efc4)"></div>
+<div class="path-badge">Parcours certifiant</div>
+<div class="path-content">
+<h3 class="path-title">Maîtrise du Français Professionnel</h3>
+<p class="path-type">3 modules • 80h • Certification</p>
+</div>
+</div>
+<div class="path-card">
+<div class="path-image" style="background:linear-gradient(135deg,#FD79A8,#fab1a0)"></div>
+<div class="path-badge">Parcours certifiant</div>
+<div class="path-content">
+<h3 class="path-title">Communication Client Avancée</h3>
+<p class="path-type">4 modules • 100h • Certification</p>
+</div>
+</div>
+<div class="path-card">
+<div class="path-image" style="background:linear-gradient(135deg,#FDCB6E,#f39c12)"></div>
+<div class="path-badge">Parcours certifiant</div>
+<div class="path-content">
+<h3 class="path-title">Techniques de Vente Téléphonique</h3>
+<p class="path-type">3 modules • 90h • Certification</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+<h2 class="categories-title fade-up">Les thématiques de formation</h2>
+<p class="categories-subtitle fade-up">Sélectionnez la catégorie qui vous intéresse et découvrez les formations disponibles pour téléconseillers bilingues.</p>
+<div class="categories-grid">
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-comments"></i></div>
+<h3 class="category-title">Communication</h3>
+<p class="category-desc">Techniques de communication orale et écrite adaptées au métier de téléconseiller bilingue.</p>
+</div>
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-language"></i></div>
+<h3 class="category-title">Français Professionnel</h3>
+<p class="category-desc">Maîtrise du français des affaires et vocabulaire spécifique aux centres d'appels.</p>
+</div>
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-headset"></i></div>
+<h3 class="category-title">Service Client</h3>
+<p class="category-desc">Gestion des appels clients, traitement des réclamations et satisfaction client.</p>
+</div>
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-chart-line"></i></div>
+<h3 class="category-title">Performance</h3>
+<p class="category-desc">Techniques de vente, argumentation commerciale et objectifs de performance.</p>
+</div>
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-users"></i></div>
+<h3 class="category-title">Équipe</h3>
+<p class="category-desc">Travail en équipe, coordination et management dans un centre d'appels.</p>
+</div>
+<div class="category-card fade-up">
+<div class="category-icon"><i class="fas fa-graduation-cap"></i></div>
+<h3 class="category-title">Certification</h3>
+<p class="category-desc">Préparation aux certifications reconnues dans le secteur du téléconseil.</p>
+</div>
+</div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="feature-cards">
+<h2 class="feature-cards-title fade-up">Découvrez nos parcours</h2>
+<p class="feature-cards-subtitle fade-up">Apprenez en ligne avec nos parcours constitués des meilleures ressources en ligne gratuites.</p>
+<div class="feature-cards-grid">
+<div class="feature-card fade-up">
+<div class="feature-card-icon"><i class="fas fa-route"></i></div>
+<h3 class="feature-card-title">Parcours certifiants</h3>
+<p class="feature-card-desc">Suivez des parcours complets avec certification reconnue pour booster votre carrière de téléconseiller bilingue.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-card-icon"><i class="fas fa-graduation-cap"></i></div>
+<h3 class="feature-card-title">Tous les cours gratuits</h3>
+<p class="feature-card-desc">Accédez à des milliers de cours gratuits pour monter en compétences sur divers sujets.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-card-icon"><i class="fas fa-certificate"></i></div>
+<h3 class="feature-card-title">Certifications</h3>
+<p class="feature-card-desc">Obtenez des certifications reconnues qui valorisent vos compétences professionnelles.</p>
+</div>
+</div>
+</section>
+
+<!-- ARTICLE CONTENT -->
+<section class="article-wrap" id="article">
+<h2>FOS-IA pour Téléconseiller Bilingue</h2>
+<p>Notre plateforme FOS-IA propose un système complet de Français sur Objectifs Spécifiques conçu spécifiquement pour les téléconseillers bilingues. Que vous soyez en formation initiale ou en reconversion vers les métiers du centre d'appel, notre parcours intelligent vous accompagne avec des mises en situation réalistes et un feedback pseudo-IA personnalisé.</p>
+
+<h3>Une approche adaptée au métier de téléconseiller</h3>
+<p>Le système FOS-IA répond au besoin concret des centres d'appel francophones au Maroc. La plateforme cible les compétences clés du téléconseiller bilingue : accueil téléphonique, gestion de réclamations, argumentation commerciale, rédaction d'e-mails professionnels et compréhension de scripts d'appel en français.</p>
+
+<h3>Un accompagnement intelligent par pseudo-IA</h3>
+<p>Le moteur FOS-IA analyse vos réponses en temps réel et génère un feedback pseudo-IA détaillé, adapté au contexte du téléconseiller bilingue. Chaque exercice est corrigé automatiquement avec des explications contextuelles.</p>
+<ul>
+<li>Correction automatique instantanée</li>
+<li>Feedback détaillé avec explications</li>
+<li>Analyse pédagogique simulée</li>
+<li>Recommandations personnalisées</li>
+<li>Suivi de performance par module</li>
+</ul>
+
+<h3>Des exercices interactifs orientés métier</h3>
+<p>Chaque module intègre des exercices interactifs avec quizz, validations et feedback immédiat pour un apprentissage efficace et engageant.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+<h2 class="features-title fade-up">Ce que notre plateforme vous offre</h2>
+<p class="features-sub fade-up">Une suite complète d'outils pédagogiques pour maîtriser le FOS</p>
+<div class="features-grid">
+<div class="feature-card fade-up">
+<div class="feature-icon fi-1"><i class="fas fa-brain"></i></div>
+<h4>Système FOS-IA</h4>
+<p>Un système FOS-IA complet dédié à la formation des téléconseillers bilingues du marché offshore.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-2"><i class="fas fa-book-open"></i></div>
+<h4>5 Modules Pédagogiques</h4>
+<p>Lexique, Pragmatique, Compréhension, Production et Traduction — un parcours structuré et progressif.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-3"><i class="fas fa-gamepad"></i></div>
+<h4>Quizz Interactifs</h4>
+<p>QCM avec validation instantanée, explications détaillées et feedback personnalisé.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-4"><i class="fas fa-check-double"></i></div>
+<h4>Correction Automatique</h4>
+<p>Évaluation instantanée de vos réponses avec des scores détaillés et explications claires.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-5"><i class="fas fa-robot"></i></div>
+<h4>Feedback Pseudo-IA</h4>
+<p>Un système intelligent qui analyse vos erreurs et propose des recommandations adaptées.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-6"><i class="fas fa-chart-line"></i></div>
+<h4>Suivi de Progression</h4>
+<p>Barre de progression visuelle et rapports détaillés sur vos performances par compétence.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+<h2 class="modules-title fade-up">5 Modules Pédagogiques</h2>
+<p class="modules-subtitle fade-up">Explorez nos exercices interactifs conçus spécifiquement pour les téléconseillers bilingues. Cliquez sur chaque module pour accéder aux quizz !</p>
+<div class="modules-grid">
+<div class="module-card fade-up"><div class="module-num">1</div><h4>Lexique</h4><p>Vocabulaire spécialisé et terminologie</p><ul><li>Associer les termes métier</li><li>Compléter un glossaire</li></ul></div>
+<div class="module-card fade-up"><div class="module-num">2</div><h4>Pragmatique</h4><p>Communication contextuelle</p><ul><li>Choisir les formules adaptées</li><li>Analyser des dialogues</li></ul></div>
+<div class="module-card fade-up"><div class="module-num">3</div><h4>Compréhension</h4><p>Compréhension orale et écrite</p><ul><li>Répondre à des questions</li><li>Identifier les informations clés</li></ul></div>
+<div class="module-card fade-up"><div class="module-num">4</div><h4>Production</h4><p>Rédaction et expression orale</p><ul><li>Rédiger un message client</li><li>Proposer une réponse</li></ul></div>
+<div class="module-card fade-up"><div class="module-num">5</div><h4>Traduction</h4><p>Techniques de traduction</p><ul><li>Traduire des scripts</li><li>Comparer des équivalents</li></ul></div>
+</div>
+</section>
+
+<div class="module-modal" id="moduleModal" aria-hidden="true">
+	<div class="module-modal-content">
+		<button class="module-modal-close" id="moduleModalClose">×</button>
+		<div class="module-modal-header">
+			<div class="module-num" id="modalModuleNum">1</div>
+			<div>
+				<h3 id="modalModuleTitle">Module</h3>
+				<p id="modalModuleDescription"></p>
+			</div>
+		</div>
+		<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+		<div>
+			<h4>Exercices</h4>
+			<ul class="module-modal-list" id="modalModuleList"></ul>
+			<div id="quizContainer" style="display:none;margin-top:2rem">
+				<h4 style="margin-bottom:1rem;margin-top:2rem;border-top:2px solid rgba(0,0,0,0.08);padding-top:1.5rem">Quiz d'entraînement</h4>
+				<div id="quizContent"></div>
+				<button class="btn-submit" id="quizSubmit" style="display:none">Valider</button>
+				<div id="quizFeedback"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- AI TOOLS -->
+<section class="ai-tools" id="ai-tools">
+<h2 class="ai-tools-title fade-up">Outils IA Intégrés</h2>
+<p class="ai-tools-subtitle fade-up">Profitez des dernières technologies d'intelligence artificielle pour améliorer votre apprentissage et vos compétences professionnelles.</p>
+<div class="ai-tools-grid">
+<div class="ai-tool-card fade-up">
+<div class="ai-tool-icon"><i class="fas fa-robot"></i></div>
+<h3 class="ai-tool-title">ChatGPT</h3>
+<p class="ai-tool-desc">Assistant conversationnel intelligent pour répondre à vos questions, générer des exemples de dialogues et vous aider dans vos exercices de communication.</p>
+<div class="ai-tool-features">
+<span class="ai-feature">💬 Dialogues assistés</span>
+<span class="ai-feature">❓ Questions-réponses</span>
+<span class="ai-feature">📝 Génération de texte</span>
+</div>
+<button class="ai-tool-btn" onclick="openChatGPT()">Essayer ChatGPT</button>
+</div>
+<div class="ai-tool-card fade-up">
+<div class="ai-tool-icon"><i class="fas fa-language"></i></div>
+<h3 class="ai-tool-title">DeepL Write</h3>
+<p class="ai-tool-desc">Outil de traduction et de réécriture intelligente pour améliorer vos textes professionnels en français et en anglais.</p>
+<div class="ai-tool-features">
+<span class="ai-feature">🌐 Traduction précise</span>
+<span class="ai-feature">✍️ Réécriture intelligente</span>
+<span class="ai-feature">🎯 Style professionnel</span>
+</div>
+<button class="ai-tool-btn" onclick="openDeepLWrite()">Essayer DeepL Write</button>
+</div>
+</div>
+</section>
+
+<!-- RELATED -->
+<section class="related" id="related">
+<h2 class="related-title fade-up">Publications similaires</h2>
+<div class="related-grid">
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#6C5CE7,#a29bfe)"></div>
+<div class="related-body"><div class="related-date">01 Mai 2026</div><h4>Comment le FOS transforme la formation professionnelle</h4></div>
+</div>
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#00B894,#55efc4)"></div>
+<div class="related-body"><div class="related-date">28 Avr 2026</div><h4>L'intelligence artificielle au service de l'apprentissage</h4></div>
+</div>
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#FD79A8,#fab1a0)"></div>
+<div class="related-body"><div class="related-date">15 Avr 2026</div><h4>Les 5 compétences clés pour réussir en centre d'appel</h4></div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+<div class="footer-grid">
+<div class="footer-col">
+<h5>FOS-IA</h5>
+<p>Plateforme FOS-IA de formation en ligne pour téléconseiller bilingue — exercices interactifs, quizz, correction automatique, et feedback pseudo-IA.</p>
+<p style="margin-top:.8rem;font-size:.8rem;opacity:.6">Réalisé par <strong style="color:#fff">Abdelmajid EL MAJDOUB</strong><br>Sous la direction de <strong style="color:#fff">Pr. Driss ELOMARI</strong></p>
+<div class="footer-social">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h5>Plateforme</h5>
+<a href="#features">Fonctionnalités</a>
+<a href="#modules">Modules</a>
+<a href="#ai-tools">IA Tools</a>
+<a href="#article">À propos</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="footer-col">
+<h5>Ressources</h5>
+<a href="#">Aide & FAQ</a>
+<a href="#">Documentation</a>
+<a href="#">Blog</a>
+<a href="#">Support</a>
+</div>
+<div class="footer-col">
+<h5>Légal</h5>
+<a href="#">Conditions d'utilisation</a>
+<a href="#">Politique de confidentialité</a>
+<a href="#">Crédits</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 FOS-IA · Plateforme Téléconseiller Bilingue. Tous droits réservés.</p>
+</div>
+</footer>
+
+<script>
+// Search functionality
+document.getElementById('searchBtn').addEventListener('click', function() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (query) {
+    alert(`Recherche pour: "${query}"\nFonctionnalité à implémenter...`);
+  }
+});
+
+document.getElementById('heroSearchBtn').addEventListener('click', function() {
+  const query = document.getElementById('heroSearchInput').value.trim();
+  if (query) {
+    alert(`Recherche pour: "${query}"\nFonctionnalité à implémenter...`);
+  }
+});
+
+// Enter key support for search
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    document.getElementById('searchBtn').click();
+  }
+});
+
+document.getElementById('heroSearchInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    document.getElementById('heroSearchBtn').click();
+  }
+});
+
+// Mobile menu
+document.getElementById('menuBtn').addEventListener('click', function() {
+  document.querySelector('.header-nav').classList.toggle('active');
+});
+
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const scrollTop = window.pageYOffset;
+  const docHeight = document.body.offsetHeight - window.innerHeight;
+  const scrollPercent = (scrollTop / docHeight) * 100;
+  document.querySelector('.scroll-progress-fill').style.width = scrollPercent + '%';
+});
+
+// Particles animation
+const createParticles = () => {
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 15 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    particlesContainer.appendChild(particle);
+  }
+};
+createParticles();
+
+// Parallax effect for hero
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const hero = document.querySelector('.hero');
+  hero.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+});
+
+// Enhanced hover effects
+document.querySelectorAll('.feature-card, .module-card, .related-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'translateY(-8px) scale(1.02)';
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'translateY(0) scale(1)';
+  });
+});
+
+// Smooth scroll with offset for fixed nav
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    const navHeight = document.getElementById('navbar').offsetHeight;
+    const targetPosition = target.offsetTop - navHeight - 20;
+    
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+    
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+// Scroll animations with stagger
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Nav shadow on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+});
+
+const moduleData=[
+	{id:1,title:'Lexique',description:'Vocabulaire spécialisé et terminologie professionnelle',exercises:['Associer les termes de centre d\'appel à leur définition','Compléter un glossaire métier avec des expressions clés','Identifier le sens précis de mots utiles au support client'],quizzes:[{question:'Quel terme désigne un client mécontent ?',options:[{text:'Réclamant',correct:true},{text:'Consultant',correct:false},{text:'Solliciteur',correct:false}],explanation:'Un réclamant est une personne qui fait une réclamation, très courant dans les centres d\'appels.'},{question:'Que signifie l\'acronyme "CRM" dans un centre d\'appel ?',options:[{text:'Customer Relationship Management',correct:true},{text:'Call Response Method',correct:false},{text:'Client Request Module',correct:false}],explanation:'CRM signifie Customer Relationship Management, système de gestion de la relation client.'},{question:'Quel terme désigne un appel entrant non sollicité ?',options:[{text:'Cold call',correct:false},{text:'Inbound call',correct:true},{text:'Outbound call',correct:false}],explanation:'Un inbound call est un appel entrant, contrairement à l\'outbound qui est sortant.'},{question:'Que signifie "KPI" en gestion de centre d\'appel ?',options:[{text:'Key Performance Indicator',correct:true},{text:'Knowledge Process Integration',correct:false},{text:'Client Quality Index',correct:false}],explanation:'KPI signifie Key Performance Indicator, indicateur clé de performance.'}],score:0},
+	{id:2,title:'Pragmatique',description:'Communication contextuelle et actes de langage',exercises:['Choisir les formules adaptées selon le type d\'appel','Analyser des dialogues et repérer l\'intention de l\'énoncé','Transformer une phrase en un message plus professionnel'],quizzes:[{question:'Quelle formule est la plus professionnelle pour accueillir un client ?',options:[{text:'Salut !',correct:false},{text:'Bonjour, comment puis-je vous aider ?',correct:true},{text:'Allo ?',correct:false}],explanation:'La formule complète avec question ouverte est plus professionnelle et montre une véritable écoute.'},{question:'Dans un appel de réclamation, quelle attitude adopter en premier ?',options:[{text:'S\'excuser immédiatement',correct:true},{text:'Demander des détails techniques',correct:false},{text:'Proposer une solution',correct:false}],explanation:'Commencer par s\'excuser montre de l\'empathie et désamorce la situation.'},{question:'Quelle formule utiliser pour reformuler la demande du client ?',options:[{text:'Donc vous dites que...',correct:true},{text:'C\'est ça le problème ?',correct:false},{text:'Vous voulez dire...',correct:false}],explanation:'La reformulation avec "donc" montre que vous avez bien compris.'},{question:'Comment prendre congé d\'un client satisfait ?',options:[{text:'Au revoir',correct:false},{text:'Merci de votre appel, au revoir',correct:true},{text:'Bye',correct:false}],explanation:'Terminer par un merci renforce la satisfaction client.'}],score:0},
+	{id:3,title:'Compréhension',description:'Compréhension orale et écrite de documents professionnels',exercises:['Répondre à des questions sur un extrait de conversation client','Identifier les informations essentielles dans un e-mail professionnel','Comparer deux documents et en extraire les points clés'],quizzes:[{question:'Dans un e-mail, l\'information la plus importante se trouve où ?',options:[{text:'À la fin',correct:false},{text:'Au début (dans les 2 premières lignes)',correct:true},{text:'Au milieu',correct:false}],explanation:'La structure pyramidale inverse place l\'information cruciale en premier pour capter l\'attention.'},{question:'Lors d\'un appel client, quelle information noter en priorité ?',options:[{text:'Le nom du client',correct:true},{text:'La météo du jour',correct:false},{text:'Vos impressions personnelles',correct:false}],explanation:'Le nom permet une personnalisation et un suivi efficace.'},{question:'Dans un script d\'appel, que signifie "pause" ?',options:[{text:'Arrêt définitif',correct:false},{text:'Moment de silence pour réflexion',correct:true},{text:'Fin de l\'appel',correct:false}],explanation:'Une pause permet au client de réfléchir ou de répondre.'},{question:'Quelle partie d\'un e-mail professionnel contient généralement les actions à mener ?',options:[{text:'L\'objet',correct:false},{text:'Le corps du message',correct:false},{text:'La signature',correct:true}],explanation:'La signature contient souvent les coordonnées et les actions possibles.'}],score:0},
+	{id:4,title:'Production',description:'Rédaction et expression orale en contexte professionnel',exercises:['Rédiger un message de suivi client clair et professionnel','Proposer une réponse structurée à une réclamation','Construire une phrase de clôture adaptée à un appel client'],quizzes:[{question:'Comment terminer professionnellement un appel ?',options:[{text:'Au revoir !',correct:false},{text:'Merci de votre appel, bonne journée !',correct:true},{text:'Bye bye',correct:false}],explanation:'Une formule chaleureuse et professionnelle renforce la satisfaction client et la fidélité.'},{question:'Dans un e-mail de réponse, où placer la solution proposée ?',options:[{text:'À la fin',correct:false},{text:'Au début, après l\'accusé de réception',correct:true},{text:'Au milieu',correct:false}],explanation:'Placer la solution en premier respecte la structure pyramidale inverse.'},{question:'Quelle formule utiliser pour annoncer une bonne nouvelle ?',options:[{text:'Je suis content de vous annoncer que...',correct:true},{text:'Voilà, c\'est fait',correct:false},{text:'Bon, écoutez...',correct:false}],explanation:'Une formule positive et structurée améliore la perception du message.'},{question:'Comment reformuler un problème technique simplement ?',options:[{text:'C\'est compliqué',correct:false},{text:'Le système rencontre actuellement une difficulté',correct:true},{text:'Ça ne marche pas',correct:false}],explanation:'Une formulation professionnelle rassure le client.'}],score:0},
+	{id:5,title:'Traduction',description:'Techniques de traduction et médiation linguistique',exercises:['Traduire un script d\'appel du français vers l\'anglais','Comparer des équivalents adaptés au vocabulaire professionnel','Choisir la meilleure option de traduction pour un message client'],quizzes:[{question:'Comment traduire "centre d\'appels" en anglais ?',options:[{text:'Call center',correct:true},{text:'Call house',correct:false},{text:'Phone center',correct:false}],explanation:'"Call center" est le terme officiel en anglais pour désigner un centre d\'appels.'},{question:'Quelle traduction est la plus appropriée pour "réclamation" ?',options:[{text:'Claim',correct:true},{text:'Complaint',correct:false},{text:'Request',correct:false}],explanation:'"Claim" est plus formel et approprié dans un contexte professionnel.'},{question:'Comment traduire "service client" en anglais ?',options:[{text:'Client service',correct:false},{text:'Customer service',correct:true},{text:'Service client',correct:false}],explanation:'"Customer service" est l\'équivalent standard en anglais.'},{question:'Quelle formule utiliser pour traduire "Je vous remercie" ?',options:[{text:'Thank you',correct:true},{text:'I thank you',correct:false},{text:'Thanks',correct:false}],explanation:'"Thank you" est la formule standard et professionnelle.'}],score:0}
+];
+
+const moduleModal=document.getElementById('moduleModal');
+const moduleModalClose=document.getElementById('moduleModalClose');
+const modalModuleNum=document.getElementById('modalModuleNum');
+const modalModuleTitle=document.getElementById('modalModuleTitle');
+const modalModuleDescription=document.getElementById('modalModuleDescription');
+const modalModuleList=document.getElementById('modalModuleList');
+const quizContainer=document.getElementById('quizContainer');
+const quizContent=document.getElementById('quizContent');
+const quizSubmit=document.getElementById('quizSubmit');
+const quizFeedback=document.getElementById('quizFeedback');
+const progressFill=document.getElementById('progressFill');
+let currentModuleId=null;
+let selectedAnswer=null;
+let currentQuizIndex=0;
+
+document.querySelectorAll('.module-card').forEach(card=>{
+	card.addEventListener('click',()=>{
+		const num=card.querySelector('.module-num').textContent.trim();
+		const data=moduleData.find(m=>String(m.id)===num);
+		if(!data)return;
+		currentModuleId=data.id;
+		currentQuizIndex=0;
+		modalModuleNum.textContent=data.id;
+		modalModuleTitle.textContent=data.title;
+		modalModuleDescription.textContent=data.description;
+		modalModuleList.innerHTML=data.exercises.map(ex=>`<li>${ex}</li>`).join('');
+		updateProgress();
+		showQuiz(data.quizzes[currentQuizIndex]);
+		moduleModal.classList.add('active');
+		moduleModal.setAttribute('aria-hidden','false');
+	});
+});
+
+function updateProgress(){
+	const data=moduleData.find(m=>m.id===currentModuleId);
+	const totalQuizzes=data.quizzes.length;
+	const completedQuizzes=data.score;
+	const progressPercent=(completedQuizzes/totalQuizzes)*100;
+	progressFill.style.width=progressPercent+'%';
+}
+
+function showQuiz(quiz){
+	selectedAnswer=null;
+	quizFeedback.innerHTML='';
+	quizContent.innerHTML=`
+		<div class="quiz-question">
+			<p>${quiz.question}</p>
+			<div class="quiz-options">
+				${quiz.options.map((opt,idx)=>`
+					<label class="quiz-option" onclick="selectAnswer(${idx})">
+						<input type="radio" name="quiz-answer" value="${idx}">
+						<span>${opt.text}</span>
+					</label>
+				`).join('')}
+			</div>
+		</div>
+	`;
+	quizSubmit.style.display='block';
+	quizSubmit.onclick=()=>validateQuiz(quiz);
+	quizContainer.style.display='block';
+}
+
+function selectAnswer(idx){
+	selectedAnswer=idx;
+	document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+		el.classList.toggle('selected',i===idx);
+	});
+}
+
+function validateQuiz(quiz){
+	if(selectedAnswer===null){
+		quizFeedback.innerHTML='<div class="quiz-feedback incorrect">⚠️ Veuillez sélectionner une réponse</div>';
+		return;
+	}
+	const isCorrect=quiz.options[selectedAnswer].correct;
+	const data=moduleData.find(m=>m.id===currentModuleId);
+	if(isCorrect)data.score++;
+	
+	quizFeedback.innerHTML=`
+		<div class="quiz-feedback ${isCorrect?'correct':'incorrect'}">
+			${isCorrect?'✅ Correct !':'❌ Incorrect'}
+			<p style="margin-top:.5rem;font-weight:400;font-size:.9rem">${quiz.explanation}</p>
+		</div>
+	`;
+	quizSubmit.style.display='none';
+	
+	setTimeout(()=>{
+		currentQuizIndex++;
+		const data=moduleData.find(m=>m.id===currentModuleId);
+		if(currentQuizIndex<data.quizzes.length){
+			showQuiz(data.quizzes[currentQuizIndex]);
+		}else{
+			quizFeedback.innerHTML='<div class="quiz-feedback correct">🎉 Module terminé ! Vous avez complété tous les quiz.</div>';
+			quizContent.innerHTML='<p style="text-align:center;margin:2rem 0;">Cliquez sur la croix pour fermer et revenir aux modules.</p>';
+		}
+		updateProgress();
+	},3000);
+}
+
+moduleModalClose.addEventListener('click',()=>{
+	moduleModal.classList.remove('active');
+	moduleModal.setAttribute('aria-hidden','true');
+	quizContainer.style.display='none';
+	selectedAnswer=null;
+	currentQuizIndex=0;
+});
+
+moduleModal.addEventListener('click',e=>{
+	if(e.target===moduleModal){
+		moduleModal.classList.remove('active');
+		moduleModal.setAttribute('aria-hidden','true');
+		quizContainer.style.display='none';
+		selectedAnswer=null;
+		currentQuizIndex=0;
+	}
+});
+
+// AI Tools functions
+function openChatGPT() {
+  window.open('https://chat.openai.com/', '_blank');
+}
+
+function openDeepLWrite() {
+  window.open('https://www.deepl.com/write', '_blank');
+}
+</script>
+</body>
+</html>
